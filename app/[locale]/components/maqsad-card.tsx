@@ -71,25 +71,25 @@ export default function MaqsadCard({
 
     return (
         <div className="mt-4 mb-10">
-            <Card className="p-8 rounded-[40px] border-primary/20 bg-card shadow-2xl overflow-hidden relative border-2">
-                <div className="flex flex-col lg:flex-row gap-10 relative z-10">
+            <Card className="relative overflow-hidden rounded-[26px] border-0 bg-[#0e1618] p-6 shadow-none ring-0 neu-out">
+                <div className="flex flex-col lg:flex-row gap-8 relative z-10">
                     <div className="flex-1 space-y-6">
                         <div className="flex justify-between items-end">
-                            <div className="space-y-1">
-                                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-widest">
+                            <div className="space-y-2">
+                                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0b1113] neu-in-sm text-[10px] font-medium uppercase tracking-[0.12em] text-white/50">
                                     {t("liveProgress")}
                                 </div>
-                                <h3 className="text-3xl font-black italic uppercase tracking-tighter">
+                                <h3 className="text-[15px] font-semibold tracking-tight normal-case text-white">
                                     {t("title")}
                                 </h3>
                             </div>
                             <div className="text-right">
                                 <span
-                                    className={`text-5xl font-black ${goalAnalysis.color}`}
+                                    className={`text-[26px] font-semibold tabular-nums ${goalAnalysis.color}`}
                                 >
                                     {Math.round(goalAnalysis.rate)}%
                                 </span>
-                                <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest">
+                                <p className="text-[10px] text-white/35 font-medium uppercase tracking-[0.12em]">
                                     {t("monthlySavings")}
                                 </p>
                             </div>
@@ -98,9 +98,9 @@ export default function MaqsadCard({
                         <div className="space-y-3">
                             <Progress
                                 value={goalAnalysis.rate}
-                                className="h-4 rounded-full bg-muted"
+                                className="h-2.5 rounded-full bg-[#0b1113] neu-in-sm"
                             />
-                            <div className="flex justify-between text-[11px] font-bold opacity-60 uppercase tracking-tighter">
+                            <div className="flex justify-between text-[11px] font-medium opacity-70 tracking-tight text-white/60">
                                 <span>
                                     {t("spent")}:{" "}
                                     {monthlyTotal.toLocaleString()}
@@ -114,20 +114,20 @@ export default function MaqsadCard({
                         </div>
                     </div>
 
-                    <div className="flex-1 flex flex-col justify-center border-l border-border/50 pl-0 lg:pl-10">
-                        <div className="bg-accent/40 p-6 rounded-[32px] border border-border/50 relative backdrop-blur-sm">
+                    <div className="flex-1 flex flex-col justify-center border-l border-white/[0.04] pl-0 lg:pl-10">
+                        <div className="bg-[#0e1618] p-6 rounded-[22px] border-0 relative neu-out-sm">
                             <div
-                                className={`absolute -top-3 -left-3 w-10 h-10 ${goalAnalysis.bg} rounded-2xl flex items-center justify-center text-white shadow-xl rotate-12`}
+                                className={`absolute -top-3 -left-3 w-11 h-11 ${goalAnalysis.bg} rounded-full flex items-center justify-center text-white neu-out rotate-12`}
                             >
                                 <Zap size={20} fill="currentColor" />
                             </div>
                             <div className="flex items-center justify-between mb-3">
-                                <h4 className="font-black text-xs uppercase tracking-widest flex items-center gap-2">
+                                <h4 className="font-semibold text-[11px] uppercase tracking-[0.12em] flex items-center gap-2 text-white/60">
                                     {t("aiCounselor")}{" "}
-                                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                    <span className="w-2 h-2 rounded-full bg-[#a9d8bf] animate-pulse"></span>
                                 </h4>
                                 <span
-                                    className={`text-[10px] font-black px-2 py-0.5 rounded-md ${goalAnalysis.bg} text-white uppercase`}
+                                    className={`text-[10px] font-semibold px-2.5 py-1 rounded-full ${goalAnalysis.bg} text-white uppercase neu-out-sm`}
                                 >
                                     {goalAnalysis.label}
                                 </span>
@@ -139,17 +139,17 @@ export default function MaqsadCard({
                             <div className="mt-5 flex items-center justify-between">
                                 <Button
                                     onClick={() => navigate.push("/goals")}
-                                    className="rounded-2xl font-black text-xs px-6 h-10 bg-primary shadow-lg shadow-primary/20 hover:scale-105 transition-transform"
+                                    className="rounded-full font-semibold text-xs px-6 h-11 border-0 bg-[#e8ece9] text-[#0a0f11] neu-out neu-press hover:bg-white hover:text-[#0a0f11]"
                                 >
                                     {t("viewPlan")}{" "}
                                     <ArrowUpRight size={14} className="ml-1" />
                                 </Button>
                                 <div className="flex flex-col items-end">
-                                    <span className="text-[10px] font-black opacity-40 uppercase">
+                                    <span className="text-[10px] font-medium opacity-40 uppercase tracking-[0.12em]">
                                         {t("statusLabel")}
                                     </span>
                                     <span
-                                        className={`text-xs font-black uppercase ${goalAnalysis.color}`}
+                                        className={`text-xs font-semibold uppercase ${goalAnalysis.color}`}
                                     >
                                         {goalAnalysis.label}
                                     </span>

@@ -70,15 +70,15 @@ export function AddExpenseModal({ isOpen, onClose, onAdd }: AddExpenseProps) {
                             damping: 25,
                             stiffness: 220,
                         }}
-                        className="relative w-full max-w-md bg-card border-l border-border h-full flex flex-col shadow-[[-20px_0_60px_-15px_rgba(0,0,0,0.3)]]"
+                        className="relative w-full max-w-md bg-[#0e1618] border-l border-transparent h-full flex flex-col rounded-l-[36px] shadow-[-30px_0_60px_rgba(0,0,0,0.55)]"
                     >
                         <div className="relative z-10 flex-1 flex flex-col p-8">
                             <div className="flex justify-between items-center mb-8">
                                 <div>
-                                    <h2 className="text-2xl font-black tracking-tighter text-foreground">
+                                    <h2 className="text-2xl font-semibold tracking-tight text-white">
                                         {t("title")}
                                     </h2>
-                                    <p className="text-muted-foreground text-xs font-medium">
+                                    <p className="text-white/40 text-xs font-medium">
                                         {t("subtitle")}
                                     </p>
                                 </div>
@@ -86,7 +86,7 @@ export function AddExpenseModal({ isOpen, onClose, onAdd }: AddExpenseProps) {
                                     variant="ghost"
                                     size="icon"
                                     onClick={onClose}
-                                    className="rounded-full bg-muted/50 hover:bg-muted"
+                                    className="rounded-full border-0 bg-[#0e1618] text-white/60 neu-out-sm neu-press hover:bg-[#101a1c] hover:text-white"
                                 >
                                     <X className="w-5 h-5" />
                                 </Button>
@@ -97,7 +97,7 @@ export function AddExpenseModal({ isOpen, onClose, onAdd }: AddExpenseProps) {
                                 className="space-y-6 flex-1 flex flex-col"
                             >
                                 <div className="space-y-3">
-                                    <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
+                                    <label className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/40">
                                         {t("amountLabel")}
                                     </label>
                                     <div className="group relative">
@@ -108,14 +108,14 @@ export function AddExpenseModal({ isOpen, onClose, onAdd }: AddExpenseProps) {
                                             onChange={(e) =>
                                                 setAmount(e.target.value)
                                             }
-                                            className="w-full bg-muted/40 border-b-2 border-transparent focus:border-primary rounded-xl h-20 text-4xl font-black text-center transition-all outline-none"
+                                            className="w-full bg-[#0b1113] border-0 focus:ring-2 focus:ring-[#a9d8bf]/25 rounded-[22px] h-24 text-4xl font-semibold text-center text-white outline-none transition-all neu-in"
                                             autoFocus
                                             required
                                         />
                                     </div>
                                 </div>
                                 <div className="space-y-3">
-                                    <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
+                                    <label className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/40">
                                         {t("categoryLabel")}
                                     </label>
                                     <div className="flex flex-wrap gap-2.5">
@@ -126,15 +126,15 @@ export function AddExpenseModal({ isOpen, onClose, onAdd }: AddExpenseProps) {
                                                 onClick={() =>
                                                     setCategory(cat.id)
                                                 }
-                                                className={`relative flex items-center gap-2 px-4 py-2.5 rounded-full border-2 transition-all ${
+                                                className={`relative flex items-center gap-2 px-4 py-2.5 rounded-full border-0 transition-all neu-press ${
                                                     category === cat.id
-                                                        ? "bg-card border-primary"
-                                                        : "bg-muted/30 border-transparent hover:border-border/60"
+                                                        ? "bg-[#0b1113] neu-in"
+                                                        : "bg-[#0e1618] neu-out-sm hover:bg-[#101a1c]"
                                                 }`}
                                             >
                                                 <span>{cat.icon}</span>
                                                 <span
-                                                    className={`text-xs font-bold ${category === cat.id ? "text-primary" : "text-foreground"}`}
+                                                    className={`text-xs font-semibold ${category === cat.id ? "text-[#a9d8bf]" : "text-white/70"}`}
                                                 >
                                                     {cat.name}
                                                 </span>
@@ -143,24 +143,24 @@ export function AddExpenseModal({ isOpen, onClose, onAdd }: AddExpenseProps) {
                                     </div>
                                 </div>
                                 <div className="space-y-3">
-                                    <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
+                                    <label className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/40">
                                         {t("noteLabel")}
                                     </label>
                                     <div className="relative group">
-                                        <MessageSquare className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/50" />
+                                        <MessageSquare className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/25" />
                                         <input
                                             value={note}
                                             onChange={(e) =>
                                                 setNote(e.target.value)
                                             }
                                             placeholder={t("notePlaceholder")}
-                                            className="w-full h-12 pl-11 pr-5 bg-muted/40 border-b-2 border-transparent focus:border-primary rounded-lg text-sm"
+                                            className="w-full h-14 pl-12 pr-5 bg-[#0b1113] border-0 rounded-full text-sm text-white placeholder:text-white/30 outline-none transition-all focus:ring-2 focus:ring-[#a9d8bf]/25 neu-in"
                                         />
                                     </div>
                                 </div>
 
                                 <div className="mt-auto pt-8">
-                                    <Button className="w-full h-16 rounded-2xl text-lg font-black gap-3 group">
+                                    <Button className="w-full h-16 rounded-full text-base font-semibold gap-3 group border-0 bg-[#e8ece9] text-[#0a0f11] neu-out neu-press hover:bg-white hover:text-[#0a0f11]">
                                         {t("submitBtn")}{" "}
                                         <CornerDownLeft className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                                     </Button>

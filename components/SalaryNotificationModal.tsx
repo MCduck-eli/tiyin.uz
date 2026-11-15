@@ -12,7 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Banknote, CheckCircle2, AlertCircle, Loader2, Sparkles, PiggyBank } from "lucide-react";
+import { Banknote, CheckCircle2, AlertCircle, Loader2, Sparkles, PiggyBank, X } from "lucide-react";
 
 interface SalaryNotificationModalProps {
     salaryDay?: number | null;
@@ -209,61 +209,72 @@ export function SalaryNotificationModal({
 
     return (
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
-            <DialogContent className="sm:max-w-[440px] rounded-[32px] border-border bg-background/95 backdrop-blur-2xl p-6 sm:p-8 shadow-2xl">
+            <DialogContent
+                showCloseButton={false}
+                className="sm:max-w-[440px] rounded-[36px] border-0 bg-[#0e1618] ring-0 p-6 sm:p-8 neu-out"
+            >
+                <button
+                    type="button"
+                    onClick={() => setIsOpen(false)}
+                    className="absolute top-6 right-6 grid h-10 w-10 place-items-center rounded-full bg-[#0b1113] text-white/50 neu-in-sm transition-colors neu-press hover:text-white"
+                >
+                    <X className="h-5 w-5" />
+                    <span className="sr-only">Close</span>
+                </button>
                 <DialogHeader className="space-y-3 text-center">
-                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#0b1113] text-[#a9d8bf] neu-in">
                         <Sparkles className="h-7 w-7" />
                     </div>
-                    <DialogTitle className="text-2xl font-black tracking-tight">
+                    <DialogTitle className="text-2xl font-semibold tracking-tight text-white">
                         Oylik maoshi tushdi!
                     </DialogTitle>
-                    <DialogDescription className="text-xs text-muted-foreground max-w-[340px] mx-auto">
+                    <DialogDescription className="text-xs text-white/40 max-w-[340px] mx-auto">
                         Belgilangan sana bo'yicha oylik kuni keldi. O'tgan oydan qolgan barcha mablag'ingiz tejalgan jamg'armangizga o'tkaziladi.
                     </DialogDescription>
                 </DialogHeader>
 
                 <div className="space-y-4 pt-1">
                     {currentBalance > 0 && (
-                        <div className="p-4 rounded-2xl bg-muted/50 border border-border flex items-center justify-between gap-3">
+                        <div className="p-5 rounded-[22px] bg-[#0e1618] border-0 flex items-center justify-between gap-3 neu-out-sm">
                             <div className="flex items-center gap-3">
-                                <div className="h-9 w-9 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center border border-blue-500/20 shrink-0">
+                                <div className="h-11 w-11 rounded-full bg-[#0b1113] text-[#a9d8bf] flex items-center justify-center shrink-0 neu-in-sm">
                                     <PiggyBank className="h-5 w-5" />
                                 </div>
                                 <div>
-                                    <p className="text-[10px] font-black uppercase tracking-wider text-muted-foreground">
+                                    <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/40">
                                         Tejaladigan qoldiq pul
                                     </p>
-                                    <p className="text-sm font-bold text-foreground">
+                                    <p className="text-sm font-medium text-white">
                                         Jamg'armaga o'tadi
                                     </p>
                                 </div>
                             </div>
-                            <span className="text-base font-black text-emerald-500 tabular-nums">
+                            <span className="text-base font-semibold text-[#a9d8bf] tabular-nums">
                                 +{currentBalance.toLocaleString()} {currencySymbol}
                             </span>
                         </div>
                     )}
 
                     {errorMsg && (
-                        <div className="flex items-center gap-2 p-3.5 rounded-2xl bg-destructive/10 text-destructive text-xs border border-destructive/20">
+                        <div className="flex items-center gap-2 p-4 rounded-[18px] bg-[#2a1512] text-[#e08a76] text-xs border-0 neu-out-sm">
                             <AlertCircle className="h-4 w-4 shrink-0" />
                             <p className="font-medium">{errorMsg}</p>
                         </div>
                     )}
 
                     {successMsg && (
-                        <div className="flex items-center gap-2 p-3.5 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs border border-emerald-500/20">
+                        <div className="flex items-center gap-2 p-4 rounded-[18px] bg-[#101d19] text-[#a9d8bf] text-xs border-0 neu-out-sm">
                             <CheckCircle2 className="h-4 w-4 shrink-0" />
                             <p className="font-medium">{successMsg}</p>
                         </div>
                     )}
 
                     {!successMsg && (
-                        <form onSubmit={handleSubmit} className="space-y-4">
-                            <div className="space-y-2">
+                        <form onSubmit={handleSubmit} className="space-y-5">
+                            <div className="space-y-2.5">
                                 <Label
                                     htmlFor="new_received_income"
-                                    className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5"
+                                    className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/40 flex items-center gap-1.5 ml-2"
                                 >
                                     <Banknote className="h-4 w-4" />
                                     Yangi tushgan oylik summasi
@@ -277,7 +288,7 @@ export function SalaryNotificationModal({
                                     placeholder="Masalan: 5000000"
                                     value={amount}
                                     onChange={(e) => setAmount(e.target.value)}
-                                    className="h-12 rounded-2xl bg-muted/50 border-border text-base font-semibold"
+                                    className="h-14 rounded-full bg-[#0b1113] border-0 text-base font-semibold text-white placeholder:text-white/25 focus-visible:ring-2 focus-visible:ring-[#a9d8bf]/25 focus-visible:border-transparent neu-in"
                                     autoFocus
                                 />
                             </div>
@@ -285,7 +296,7 @@ export function SalaryNotificationModal({
                             <Button
                                 type="submit"
                                 disabled={loading}
-                                className="w-full h-12 rounded-2xl font-bold text-sm bg-primary text-primary-foreground hover:opacity-95 shadow-md active:scale-[0.98] transition-all"
+                                className="w-full h-14 rounded-full font-semibold text-sm border-0 bg-[#e8ece9] text-[#0a0f11] neu-out neu-press hover:bg-white hover:text-[#0a0f11]"
                             >
                                 {loading ? (
                                     <div className="flex items-center gap-2">

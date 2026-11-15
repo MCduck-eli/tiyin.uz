@@ -20,20 +20,22 @@ export function CategoryPreview({
     const isOut = spendingRatio >= 1;
 
     return (
-        <div className="space-y-6 w-full">
+        <div className="space-y-3 w-full">
             {isOut ? (
                 <motion.div
                     initial={{ scale: 0.9, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
-                    className="p-4 rounded-2xl bg-destructive/10 border border-destructive/20 flex items-center gap-3 text-destructive"
+                    className="flex items-center gap-3 rounded-[20px] border-0 bg-[#2a1512] p-4 text-[#e08a76] neu-out"
                 >
-                    <AlertCircle className="w-6 h-6 shrink-0 animate-pulse" />
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#0b1113] neu-in-sm">
+                        <AlertCircle className="w-5 h-5 animate-pulse" />
+                    </span>
                     <div>
-                        <p className="text-xs font-black uppercase tracking-tight">
+                        <p className="text-xs font-semibold uppercase tracking-tight">
                             DIQQAT! PULINGIZ TUGADI
                         </p>
-                        <p className="text-[10px] font-bold opacity-80 text-foreground">
-                            Siz limitdan chiqdingiz. Tejash rejimiga o'ting!
+                        <p className="text-[10px] font-medium text-white/60">
+                            Siz limitdan chiqdingiz. Tejash rejimiga o&apos;ting!
                         </p>
                     </div>
                 </motion.div>
@@ -41,15 +43,17 @@ export function CategoryPreview({
                 <motion.div
                     initial={{ y: -10, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
-                    className="p-4 rounded-2xl bg-orange-500/10 border border-orange-500/20 flex items-center gap-3 text-orange-600 dark:text-orange-400"
+                    className="flex items-center gap-3 rounded-[20px] border-0 bg-[#241c0f] p-4 text-[#e0b871] neu-out"
                 >
-                    <TrendingDown className="w-6 h-6 shrink-0" />
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#0b1113] neu-in-sm">
+                        <TrendingDown className="w-5 h-5" />
+                    </span>
                     <div>
-                        <p className="text-xs font-black uppercase tracking-tight">
-                            Mablag' kam qolmoqda
+                        <p className="text-xs font-semibold uppercase tracking-tight">
+                            Mablag&apos; kam qolmoqda
                         </p>
-                        <p className="text-[10px] font-bold opacity-80 text-foreground">
-                            Balansingizning 80% dan ko'pi sarflandi.
+                        <p className="text-[10px] font-medium text-white/60">
+                            Balansingizning 80% dan ko&apos;pi sarflandi.
                         </p>
                     </div>
                 </motion.div>

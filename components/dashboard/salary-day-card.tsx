@@ -127,25 +127,25 @@ export function SalaryDayCard({ salaryDay, onUpdate }: SalaryDayCardProps) {
 
     return (
         <>
-            <div className="mb-6 p-5 sm:p-6 rounded-[32px] bg-card/40 border border-border shadow-sm backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex flex-col gap-4 rounded-[22px] border-0 bg-[#0e1618] p-5 neu-out sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 min-w-[48px] min-h-[48px] rounded-2xl bg-muted/50 border border-border/50 flex items-center justify-center shrink-0">
-                        <Calendar className="w-6 h-6 text-primary shrink-0" />
+                    <div className="grid h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 place-items-center rounded-full bg-[#0b1113] neu-in-sm">
+                        <Calendar className="h-5 w-5 shrink-0 text-[#a9d8bf]" />
                     </div>
                     <div className="space-y-1">
                         <div className="flex items-center gap-2 flex-wrap">
-                            <span className="text-muted-foreground text-[10px] font-bold uppercase tracking-wider">
+                            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/45">
                                 Oylik maoshi sanasi
                             </span>
                             {salaryDay && (
-                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-muted text-emerald-500 border border-emerald-500/20">
+                                <span className="rounded-full bg-[#0b1113] px-2.5 py-1 text-[10px] font-medium text-white/60 neu-in-sm">
                                     {daysLeft === 0
                                         ? "Bugun oylik kuni!"
                                         : `${daysLeft} kun qoldi`}
                                 </span>
                             )}
                         </div>
-                        <h3 className="text-lg sm:text-xl font-black text-foreground">
+                        <h3 className="text-[15px] font-semibold tracking-tight text-white">
                             {salaryDay
                                 ? `Har oyning ${salaryDay}-sanasida`
                                 : "Oylik sanasi belgilanmagan"}
@@ -153,7 +153,7 @@ export function SalaryDayCard({ salaryDay, onUpdate }: SalaryDayCardProps) {
                     </div>
                 </div>
 
-                <div className="flex items-center gap-2 self-start sm:self-center pl-16 sm:pl-0">
+                <div className="flex items-center gap-2 self-start sm:self-center pl-14 sm:pl-0">
                     {salaryDay ? (
                         <>
                             <Button
@@ -161,9 +161,9 @@ export function SalaryDayCard({ salaryDay, onUpdate }: SalaryDayCardProps) {
                                 size="sm"
                                 onClick={handleOpenEdit}
                                 disabled={loading}
-                                className="h-10 px-4 rounded-xl font-bold text-xs gap-1.5 border-border/50 bg-background/50 hover:bg-muted"
+                                className="h-10 px-4 rounded-full font-bold text-xs gap-1.5 border-0 bg-[#0e1618] text-white/80 neu-out-sm neu-press hover:bg-[#101a1c] hover:text-white"
                             >
-                                <Pencil className="w-3.5 h-3.5 shrink-0 text-primary" />
+                                <Pencil className="w-3.5 h-3.5 shrink-0 text-[#a9d8bf]" />
                                 Tahrirlash
                             </Button>
                             <Button
@@ -171,7 +171,7 @@ export function SalaryDayCard({ salaryDay, onUpdate }: SalaryDayCardProps) {
                                 size="sm"
                                 onClick={handleDelete}
                                 disabled={loading}
-                                className="h-10 px-3.5 rounded-xl font-bold text-xs text-destructive hover:bg-destructive/10 hover:text-destructive gap-1.5"
+                                className="h-10 px-4 rounded-full font-bold text-xs text-[#e08a76] gap-1.5 border-0 bg-[#1c1210] neu-out-sm neu-press hover:bg-[#241614] hover:text-[#e08a76]"
                             >
                                 <Trash2 className="w-3.5 h-3.5 shrink-0" />
                                 O'chirish
@@ -182,7 +182,7 @@ export function SalaryDayCard({ salaryDay, onUpdate }: SalaryDayCardProps) {
                             size="sm"
                             onClick={handleOpenEdit}
                             disabled={loading}
-                            className="h-10 px-5 rounded-xl font-bold text-xs gap-2 shadow-sm active:scale-95 transition-all"
+                            className="h-10 px-5 rounded-full font-bold text-xs gap-2 border-0 bg-[#e8ece9] text-[#0a0f11] neu-out neu-press hover:bg-white"
                         >
                             <Plus className="w-4 h-4 shrink-0" />
                             Sana belgilash
@@ -203,18 +203,18 @@ export function SalaryDayCard({ salaryDay, onUpdate }: SalaryDayCardProps) {
                             initial={{ scale: 0.95, y: 10 }}
                             animate={{ scale: 1, y: 0 }}
                             exit={{ scale: 0.95, y: 10 }}
-                            className="bg-card border border-border w-full max-w-sm rounded-[32px] shadow-2xl p-7 relative overflow-hidden"
+                            className="bg-[#0e1618] border-0 w-full max-w-sm rounded-[32px] p-7 relative overflow-hidden neu-out"
                         >
                             <button
                                 type="button"
                                 onClick={() => setIsModalOpen(false)}
-                                className="absolute top-6 right-6 h-8 w-8 rounded-full bg-muted/50 hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
+                                className="absolute top-6 right-6 grid h-9 w-9 place-items-center rounded-full bg-[#0b1113] text-muted-foreground neu-in-sm transition-colors neu-press hover:text-foreground"
                             >
                                 <X className="w-4 h-4" />
                             </button>
 
                             <div className="flex flex-col items-center text-center mb-6">
-                                <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-3">
+                                <div className="w-14 h-14 rounded-full bg-[#0b1113] flex items-center justify-center text-[#a9d8bf] mb-3 neu-in">
                                     <Calendar className="w-6 h-6" />
                                 </div>
                                 <h2 className="text-xl font-black tracking-tight mb-1">
@@ -228,7 +228,7 @@ export function SalaryDayCard({ salaryDay, onUpdate }: SalaryDayCardProps) {
                             </div>
 
                             {errorMsg && (
-                                <div className="flex items-center gap-2 p-3 rounded-2xl bg-destructive/10 text-destructive text-xs border border-destructive/20 mb-4">
+                                <div className="flex items-center gap-2 p-4 rounded-[18px] bg-[#2a1512] text-[#e08a76] text-xs border-0 neu-out-sm mb-4">
                                     <AlertCircle className="h-4 w-4 shrink-0" />
                                     <p>{errorMsg}</p>
                                 </div>
@@ -252,24 +252,24 @@ export function SalaryDayCard({ salaryDay, onUpdate }: SalaryDayCardProps) {
                                         placeholder="Masalan: 5"
                                         value={dayInput}
                                         onChange={(e) => setDayInput(e.target.value)}
-                                        className="h-12 rounded-2xl bg-muted/50 border-border text-base font-semibold text-center"
+                                        className="h-14 rounded-full bg-[#0b1113] border-0 text-base font-semibold text-center text-white neu-in focus-visible:ring-2 focus-visible:ring-[#a9d8bf]/25 focus-visible:border-transparent"
                                         autoFocus
                                     />
                                 </div>
 
-                                <div className="flex gap-2 pt-2">
+                                <div className="flex gap-3 pt-2">
                                     <Button
                                         type="button"
                                         variant="outline"
                                         onClick={() => setIsModalOpen(false)}
-                                        className="w-1/2 h-11 rounded-2xl font-bold text-xs border-border/50"
+                                        className="w-1/2 h-12 rounded-full font-bold text-xs border-0 bg-[#0e1618] text-white/75 neu-out-sm neu-press hover:bg-[#101a1c] hover:text-white"
                                     >
                                         Bekor qilish
                                     </Button>
                                     <Button
                                         type="submit"
                                         disabled={loading}
-                                        className="w-1/2 h-11 rounded-2xl font-bold text-xs"
+                                        className="w-1/2 h-12 rounded-full font-bold text-xs border-0 bg-[#e8ece9] text-[#0a0f11] neu-out neu-press hover:bg-white"
                                     >
                                         {loading ? (
                                             <Loader2 className="h-4 w-4 animate-spin" />

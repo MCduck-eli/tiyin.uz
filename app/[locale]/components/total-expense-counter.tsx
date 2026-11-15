@@ -28,17 +28,17 @@ export function TotalExpenseCounter({
         <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="relative overflow-hidden group p-6 rounded-[32px] bg-card border border-border shadow-sm flex items-center justify-between"
+            className="group relative flex items-center justify-between gap-4 overflow-hidden rounded-[22px] border-0 bg-[#0e1618] p-5 neu-out"
         >
-            <div className="absolute -right-4 -bottom-4 w-24 h-24 bg-destructive/5 blur-3xl rounded-full group-hover:bg-destructive/10 transition-colors" />
+            <div className="absolute -right-4 -bottom-6 h-24 w-24 rounded-full bg-[#2f7f6b]/20 blur-3xl transition-colors group-hover:bg-[#2f7f6b]/30" />
 
-            <div className="flex items-center gap-5 relative z-10">
-                <div className="w-14 h-14 rounded-2xl bg-destructive/10 flex items-center justify-center border border-destructive/20 shadow-inner">
-                    <TrendingDown className="w-7 h-7 text-destructive" />
+            <div className="relative z-10 flex items-center gap-4">
+                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#0b1113] neu-in-sm">
+                    <TrendingDown className="h-5 w-5 text-[#a9d8bf]" />
                 </div>
 
-                <div className="space-y-0.5">
-                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground opacity-60">
+                <div className="space-y-1">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/45">
                         {t("title")}
                     </p>
                     <div className="flex items-baseline gap-1.5">
@@ -46,21 +46,21 @@ export function TotalExpenseCounter({
                             key={monthlyTotalSpent}
                             initial={{ opacity: 0, filter: "blur(4px)" }}
                             animate={{ opacity: 1, filter: "blur(0px)" }}
-                            className="text-3xl font-black tracking-tighter tabular-nums"
+                            className="text-[26px] font-semibold leading-none tracking-tight text-white tabular-nums"
                         >
                             {monthlyTotalSpent.toLocaleString()}
                         </motion.h2>
-                        <span className="text-sm font-bold text-muted-foreground uppercase">
+                        <span className="text-xs font-medium uppercase text-white/40">
                             {currencySymbol}
                         </span>
                     </div>
                 </div>
             </div>
 
-            <div className="flex flex-col items-end relative z-10">
-                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-muted/50 border border-border/50">
-                    <CreditCard className="w-3 h-3 text-muted-foreground" />
-                    <span className="text-[10px] font-bold text-foreground">
+            <div className="relative z-10 flex shrink-0 flex-col items-end">
+                <div className="flex items-center gap-1.5 rounded-full bg-[#0b1113] px-3 py-2 neu-in-sm">
+                    <CreditCard className="h-3 w-3 text-white/40" />
+                    <span className="text-[10px] font-medium text-white/60">
                         {t("operations", { count: monthlyCount })}
                     </span>
                 </div>

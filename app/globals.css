@@ -125,3 +125,42 @@
         @apply font-sans;
     }
 }
+
+.neu-out {
+    box-shadow:
+        -9px -9px 20px rgb(255 255 255 / 0.05),
+        9px 9px 24px rgb(0 0 0 / 0.62);
+}
+
+.neu-out-sm {
+    box-shadow:
+        -5px -5px 11px rgb(255 255 255 / 0.045),
+        5px 5px 13px rgb(0 0 0 / 0.55);
+}
+
+.neu-in {
+    box-shadow:
+        inset 5px 5px 11px rgb(0 0 0 / 0.6),
+        inset -5px -5px 11px rgb(255 255 255 / 0.04);
+}
+
+.neu-in-sm {
+    box-shadow:
+        inset 3px 3px 7px rgb(0 0 0 / 0.58),
+        inset -3px -3px 7px rgb(255 255 255 / 0.035);
+}
+
+.neu-press {
+    transition:
+        box-shadow 0.22s ease,
+        transform 0.22s ease,
+        background-color 0.22s ease;
+}
+
+.neu-press:active {
+    transform: scale(0.975);
+    box-shadow:
+        inset 4px 4px 9px rgb(0 0 0 / 0.6),
+        inset -4px -4px 9px rgb(255 255 255 / 0.035);
+}
+

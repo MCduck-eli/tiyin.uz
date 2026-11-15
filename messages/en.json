@@ -29,6 +29,17 @@
         "confirmSent": "Check your email to confirm",
         "invalidLogin": "Invalid email or password"
     },
+    "AuthPage": {
+        "quote": "Every coin is a step toward a bigger goal",
+        "quoteSub": "Income, expenses and savings — all in one place",
+        "statGrowth": "Growth",
+        "statGoals": "Goals",
+        "alreadyHave": "Already have an account?",
+        "needAccount": "Don't have an account?",
+        "visualAria": "Tiyin.uz financial growth illustration",
+        "welcomeBack": "Welcome back!",
+        "helloFriend": "Hello, friend!"
+    },
     "Features": {
         "title": "Our Features",
         "description": "Simplify your financial control with us",
@@ -132,7 +143,10 @@
         "title": "Expense Dynamics",
         "monthlyAnalysis": "Monthly Analysis",
         "spent": "Spent",
-        "dateLabel": "Date: {date}"
+        "dateLabel": "Date: {date}",
+        "daily": "Daily",
+        "cumulative": "Cumulative",
+        "monthFlow": "Flow"
     },
     "RecentActivities": {
         "title": "Recent Activities",
@@ -252,5 +266,24 @@
         "fullNameLabel": "Full Name",
         "emailLabel": "Email Address",
         "notSet": "Not provided"
+    },
+    "HomeGallery": {
+        "tagline": "Uzbekistan's financial ecosystem",
+        "taglineSecond": "Minimalist design and smart analytics",
+        "scrollHint": "Scroll with the wheel or use the up/down arrow keys to rotate",
+        "stageAria": "Tiyin.uz app sections",
+        "exploreAria": "Scroll, swipe or use the arrow keys to explore the sections",
+        "linksAria": "Social links and language",
+        "openSection": "Open the {title} section",
+        "webglUnavailable": "3D rendering is unavailable. Sections are listed below.",
+        "imagesFailed": "{count} image(s) could not load. Section links still work.",
+        "cards": {
+            "dashboard": "Dashboard",
+            "expenses": "Expenses",
+            "goals": "Goals",
+            "stocks": "Stock market",
+            "news": "News",
+            "profile": "Profile"
+        }
     }
 }

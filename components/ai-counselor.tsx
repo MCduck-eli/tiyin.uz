@@ -68,10 +68,10 @@ export const AICounselor = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setIsOpen(true)}
-                className="fixed bottom-8 right-8 z-40 w-16 h-16 rounded-2xl bg-primary text-primary-foreground shadow-2xl shadow-primary/30 flex items-center justify-center group border border-white/10"
+                className="group fixed bottom-8 right-8 z-40 grid h-16 w-16 place-items-center rounded-full border-0 bg-[#0e1618] text-[#a9d8bf] neu-out neu-press"
             >
-                <div className="absolute inset-0 rounded-2xl bg-primary animate-ping opacity-20 group-hover:hidden" />
-                <Bot className="w-8 h-8 relative z-10" />
+                <div className="absolute inset-0 rounded-full bg-[#a9d8bf] opacity-15 group-hover:hidden animate-ping" />
+                <Bot className="relative z-10 w-7 h-7" />
             </motion.button>
             <AnimatePresence>
                 {isOpen && (
@@ -92,12 +92,12 @@ export const AICounselor = () => {
                                 damping: 25,
                                 stiffness: 200,
                             }}
-                            className="fixed top-0 right-0 h-full w-full md:w-100 bg-card border-l border-border z-[60] shadow-[-20px_0_50px_rgba(0,0,0,0.1)] flex flex-col"
+                            className="fixed top-0 right-0 h-full w-full md:w-100 bg-[#0e1618] border-l border-transparent z-[60] shadow-[-30px_0_60px_rgba(0,0,0,0.6)] flex flex-col"
                         >
-                            <div className="p-6 border-b border-border flex items-center justify-between bg-muted/30">
+                            <div className="p-6 border-b border-white/[0.04] flex items-center justify-between bg-[#0c1213]">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center group-hover:rotate-12 transition-transform">
-                                        <span className="text-primary-foreground font-bold text-sm">
+                                    <div className="w-9 h-9 rounded-full bg-[#0b1113] neu-in-sm flex items-center justify-center group-hover:rotate-12 transition-transform">
+                                        <span className="text-[#a9d8bf] font-bold text-sm">
                                             T
                                         </span>
                                     </div>
@@ -115,7 +115,7 @@ export const AICounselor = () => {
                                 </div>
                                 <button
                                     onClick={() => setIsOpen(false)}
-                                    className="p-2 hover:bg-muted rounded-lg transition-colors"
+                                    className="grid h-9 w-9 place-items-center rounded-full bg-[#0e1618] neu-out-sm neu-press transition-colors hover:text-foreground"
                                 >
                                     <X className="w-5 h-5 text-muted-foreground" />
                                 </button>
@@ -127,8 +127,8 @@ export const AICounselor = () => {
                             >
                                 {messages.length === 0 ? (
                                     <div className="h-full flex flex-col items-center justify-center text-center space-y-4">
-                                        <div className="w-20 h-20 rounded-3xl bg-primary/5 flex items-center justify-center mb-2">
-                                            <MessageSquare className="w-10 h-10 text-primary/20" />
+                                        <div className="w-20 h-20 rounded-full bg-[#0b1113] flex items-center justify-center mb-2 neu-in">
+                                            <MessageSquare className="w-10 h-10 text-[#a9d8bf]/40" />
                                         </div>
                                         <h4 className="text-xl font-black uppercase italic tracking-tighter">
                                             Qanday yordam bera olaman?
@@ -146,10 +146,10 @@ export const AICounselor = () => {
                                             className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
                                         >
                                             <div
-                                                className={`max-w-[85%] p-3 rounded-2xl text-sm font-medium ${
+                                                className={`max-w-[85%] p-4 rounded-[20px] text-sm font-medium ${
                                                     msg.role === "user"
-                                                        ? "bg-primary text-primary-foreground"
-                                                        : "bg-muted"
+                                                        ? "bg-[#e8ece9] text-[#0a0f11] neu-out-sm"
+                                                        : "bg-[#0b1113] text-white/80 neu-in-sm"
                                                 }`}
                                             >
                                                 {msg.content}
@@ -164,7 +164,7 @@ export const AICounselor = () => {
                                 )}
                             </div>
 
-                            <div className="p-6 border-t border-border bg-background">
+                            <div className="p-6 border-t border-white/[0.04] bg-[#0c1213]">
                                 <div className="relative">
                                     <input
                                         type="text"
@@ -176,12 +176,12 @@ export const AICounselor = () => {
                                             e.key === "Enter" && handleSend()
                                         }
                                         placeholder="Savolingizni yozing..."
-                                        className="w-full bg-muted border border-border rounded-2xl py-4 px-5 pr-14 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+                                        className="w-full bg-[#0b1113] border-0 rounded-full py-4 px-5 pr-16 text-sm font-medium text-white placeholder:text-white/30 neu-in focus:outline-none focus:ring-2 focus:ring-[#a9d8bf]/20 transition-all"
                                     />
                                     <button
                                         onClick={handleSend}
                                         disabled={isLoading}
-                                        className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-primary text-primary-foreground rounded-xl flex items-center justify-center hover:scale-105 transition-transform disabled:opacity-50"
+                                        className="absolute right-2 top-1/2 -translate-y-1/2 grid h-11 w-11 place-items-center rounded-full border-0 bg-[#0e1618] text-[#a9d8bf] neu-out-sm neu-press disabled:opacity-50"
                                     >
                                         <Send className="w-4 h-4" />
                                     </button>

@@ -29,6 +29,17 @@
         "confirmSent": "Emailingizni tasdiqlang",
         "invalidLogin": "Email yoki parol xato"
     },
+    "AuthPage": {
+        "quote": "Har bir tiyin — katta maqsad sari qadam",
+        "quoteSub": "Daromadingiz, xarajatlaringiz va tejamyotingiz bir joyda",
+        "statGrowth": "O'sish",
+        "statGoals": "Maqsadlar",
+        "alreadyHave": "Allaqachon hisobingiz bormi?",
+        "needAccount": "Hisobingiz yo'qmi?",
+        "visualAria": "Tiyin.uz moliya o'sishini tasvirlaydigan rasm",
+        "welcomeBack": "Xush kelibsiz!",
+        "helloFriend": "Salom, do'stim!"
+    },
     "Features": {
         "title": "Bizning imkoniyatlar",
         "description": "Moliya nazoratini biz bilan osonlashtiring",
@@ -132,7 +143,10 @@
         "title": "Xarajatlar dinamikasi",
         "monthlyAnalysis": "Oylik tahlil",
         "spent": "Sarflandi",
-        "dateLabel": "{date}-sana"
+        "dateLabel": "{date}-sana",
+        "daily": "Kunlik",
+        "cumulative": "To'plangan",
+        "monthFlow": "Oqim"
     },
     "RecentActivities": {
         "title": "So'nggi amallar",
@@ -252,5 +266,24 @@
         "fullNameLabel": "To'liq ism",
         "emailLabel": "Email manzili",
         "notSet": "Kiritilmagan"
+    },
+    "HomeGallery": {
+        "tagline": "O'zbekistondagi moliyaviy ekotizim",
+        "taglineSecond": "Minimalistik dizayn va aqlli tahlil",
+        "scrollHint": "Aylantirish uchun g'ildirakni aylantiring yoki yuqoriga/pastga strelkani bosing",
+        "stageAria": "Tiyin.uz ilova bo'limlari",
+        "exploreAria": "Bo'limlarni ko'rish uchun aylantiring, suring yoki strelka tugmalaridan foydalaning",
+        "linksAria": "Ijtimoiy havolalar va til",
+        "openSection": "{title} bo'limiga o'tish",
+        "webglUnavailable": "3D grafika ishlamayapti. Bo'limlar ro'yxatda ko'rsatilgan.",
+        "imagesFailed": "{count} rasm yuklanmadi, bo'limlar havolasi ishlaydi.",
+        "cards": {
+            "dashboard": "Boshqaruv paneli",
+            "expenses": "Xarajatlar",
+            "goals": "Maqsadlar",
+            "stocks": "Aksiyalar bozori",
+            "news": "Yangiliklar",
+            "profile": "Profil"
+        }
     }
 }

@@ -3,12 +3,12 @@
 import { Button } from "@/components/ui/button";
 import { PencilLine, Plus, Target } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 interface DashboardBtnProps {
     userName: string;
-    setIsSetupOpen: any;
-    setIsAddOpen: any;
+    setIsSetupOpen: (open: boolean) => void;
+    setIsAddOpen: (open: boolean) => void;
 }
 
 export default function DashboardBtn({
@@ -18,43 +18,56 @@ export default function DashboardBtn({
 }: DashboardBtnProps) {
     const navigate = useRouter();
     const t = useTranslations("Dashboard");
+    const tNav = useTranslations("Navbar");
+    const locale = useLocale();
+
+    const today = new Intl.DateTimeFormat(locale, {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+    }).format(new Date());
 
     return (
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pt-10">
-            <div>
-                <h1 className="text-3xl font-black tracking-tight mb-1">
+        <div className="flex flex-col gap-6 pb-10 pt-12 lg:flex-row lg:items-end lg:justify-between">
+            <div className="min-w-0">
+                <p className="mb-4 flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/35">
+                    <span>{tNav("dashboard")}</span>
+                    <span className="text-white/15">/</span>
+                    <span className="text-white/55">{today}</span>
+                </p>
+                <h1 className="font-serif text-4xl leading-[1.05] tracking-tight text-white sm:text-[44px]">
                     {t("welcome", { name: userName || "Mehmon" })}
                 </h1>
-                <p className="text-muted-foreground text-sm font-medium">
+                <p className="mt-3 max-w-[52ch] text-sm leading-relaxed text-white/45">
                     {t("subtitle")}
                 </p>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
                 <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => navigate.push("/goals")}
-                    className="rounded-full h-12 px-5 font-bold gap-2 border-border/50 bg-card/50 hover:bg-accent text-primary transition-all"
+                    onClick={() => navigate.push(`/${locale}/goals`)}
+                    className="h-11 rounded-full border-0 bg-[#0e1618] px-5 font-medium text-white/85 neu-out-sm neu-press hover:bg-[#101a1c] hover:text-white"
                 >
-                    <Target className="w-4 h-4" />
-                    <span className="hidden lg:inline">{t("addTarget")}</span>
+                    <Target className="mr-2 h-4 w-4 text-[#a9d8bf]" />
+                    {t("addTarget")}
                 </Button>
 
                 <Button
                     variant="outline"
                     size="sm"
                     onClick={() => setIsSetupOpen(true)}
-                    className="rounded-full h-12 px-5 font-bold gap-2 border-border/50 bg-card/50 hover:bg-accent transition-all"
+                    className="h-11 rounded-full border-0 bg-[#0e1618] px-5 font-medium text-white/85 neu-out-sm neu-press hover:bg-[#101a1c] hover:text-white"
                 >
-                    <PencilLine className="w-4 h-4 text-primary" />
-                    <span className="hidden lg:inline">{t("editBalance")}</span>
+                    <PencilLine className="mr-2 h-4 w-4 text-white/50" />
+                    {t("editBalance")}
                 </Button>
 
                 <Button
                     onClick={() => setIsAddOpen(true)}
-                    className="rounded-full h-12 px-6 font-bold gap-2 shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all active:scale-[0.98]"
+                    className="h-11 rounded-full border-0 bg-[#e8ece9] px-6 font-semibold text-[#0a0f11] neu-out neu-press hover:bg-white hover:text-[#0a0f11]"
                 >
-                    <Plus className="w-5 h-5" />
+                    <Plus className="mr-1.5 h-4 w-4" />
                     {t("addExpense")}
                 </Button>
             </div>

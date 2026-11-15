@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import "../globals.css";
 import Navbar from "@/components/shared/navbar";
 import { Footer } from "@/components/shared/footer";
-import { ClientWrapper } from "@/components/shared/client-wrapper";
 import { ThemeClient } from "@/components/theme-client";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
@@ -81,13 +80,9 @@ export default async function RootLayout({
                         enableSystem
                         disableTransitionOnChange
                     >
-                        <ClientWrapper>
-                            <Navbar />
-                            <main className="flex-1 pt-20 sm:pt-28">
-                                {children}
-                            </main>
-                            <Footer />
-                        </ClientWrapper>
+                        <Navbar />
+                        <main className="flex-1 pt-20 sm:pt-28">{children}</main>
+                        <Footer />
                     </ThemeClient>
                 </NextIntlClientProvider>
             </body>

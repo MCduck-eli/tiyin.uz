@@ -1,12 +1,19 @@
 "use client";
 
-import { ArrowUpRight, Trash2, TrendingUp } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { ArrowUpRight, Trash2 } from "lucide-react";
+import { motion } from "framer-motion";
+import { useLocale, useTranslations } from "next-intl";
 
 interface CostProps {
-    setView: any;
-    expenses: any[];
-    handleDeleteExpense: any;
+    setView: (view: "dashboard" | "history") => void;
+    expenses: {
+        id: string;
+        note?: string;
+        category?: string;
+        amount: number;
+        date: string;
+    }[];
+    handleDeleteExpense: (id: string) => void;
 }
 
 export default function AllCost({
@@ -15,58 +22,78 @@ export default function AllCost({
     handleDeleteExpense,
 }: CostProps) {
     const t = useTranslations("RecentActivities");
+    const locale = useLocale();
+
+    const shortDate = (value: string) =>
+        new Intl.DateTimeFormat(locale, {
+            day: "numeric",
+            month: "short",
+        }).format(new Date(value));
 
     return (
-        <div className="flex-1 rounded-[48px] bg-card/40 border border-border p-8 shadow-sm flex flex-col overflow-hidden backdrop-blur-md">
-            <div className="flex justify-between items-center mb-6">
-                <p className="text-muted-foreground text-[10px] uppercase font-black tracking-widest opacity-70">
+        <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[24px] border-0 bg-[#0e1618] p-5 neu-out">
+            <div className="mb-4 flex items-center justify-between gap-3">
+                <h2 className="text-[15px] font-semibold tracking-tight text-white">
                     {t("title")}
-                </p>
+                </h2>
                 <button
                     onClick={() => setView("history")}
-                    className="text-[10px] font-bold text-primary flex items-center gap-1 uppercase tracking-wider hover:underline"
+                    className="flex items-center gap-1 rounded-full bg-[#0e1618] px-3 py-1.5 text-[10px] font-semibold text-white/60 neu-out-sm neu-press hover:text-white"
                 >
-                    {t("viewAll")} <ArrowUpRight className="w-3 h-3" />
+                    {t("viewAll")} <ArrowUpRight className="h-3 w-3" />
                 </button>
             </div>
-            <div className="flex-1 overflow-y-auto custom-scrollbar space-y-4 pr-1">
+            <div className="custom-scrollbar min-h-0 flex-1 space-y-2.5 overflow-y-auto pr-1">
                 {expenses.length === 0 ? (
-                    <p className="text-center text-xs font-bold text-muted-foreground pt-10">
+                    <p className="pt-8 text-center text-xs text-white/35">
                         {t("noExpenses")}
                     </p>
                 ) : (
-                    expenses.slice(0, 5).map((expense) => (
-                        <div
+                    expenses.slice(0, 6).map((expense, index) => (
+                        <motion.div
                             key={expense.id}
-                            className="flex items-center justify-between p-3 rounded-2xl bg-muted/20 group hover:bg-muted/40 transition-colors"
+                            initial={{ opacity: 0, x: -18 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{
+                                type: "spring",
+                                stiffness: 200,
+                                damping: 26,
+                                delay: 0.2 + index * 0.06,
+                            }}
+                            className="group flex items-center justify-between gap-3 rounded-[16px] border-0 bg-[#0e1618] px-3.5 py-3 transition-all neu-out-sm hover:bg-[#101a1c]"
                         >
-                            <div className="flex items-center gap-3">
-                                <div className="w-8 h-8 rounded-lg bg-card/50 flex items-center justify-center border border-border/50">
-                                    <TrendingUp className="w-3.5 h-3.5 text-primary" />
-                                </div>
-                                <div>
-                                    <p className="text-xs font-bold text-foreground truncate max-w-[80px]">
+                            <div className="flex min-w-0 items-center gap-3">
+                                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#0b1113] text-[11px] font-medium text-white/55 neu-in-sm">
+                                    {(expense.category || "?")
+                                        .slice(0, 2)
+                                        .toUpperCase()}
+                                </span>
+                                <div className="min-w-0">
+                                    <p className="truncate text-[13px] font-medium text-white/90">
                                         {expense.note || t("defaultNote")}
                                     </p>
-                                    <p className="text-[9px] text-muted-foreground uppercase font-bold">
+                                    <p className="truncate text-[10px] uppercase tracking-[0.1em] text-white/35">
                                         {expense.category}
                                     </p>
                                 </div>
                             </div>
-                            <div className="flex items-center gap-2">
-                                <p className="text-xs font-black text-destructive">
-                                    -{expense.amount.toLocaleString()}
+                            <div className="flex shrink-0 items-center gap-2">
+                                <span className="rounded-full bg-[#0b1113] px-2.5 py-1 text-[10px] font-medium text-white/45 neu-in-sm">
+                                    {shortDate(expense.date)}
+                                </span>
+                                <p className="w-16 text-right text-[13px] font-semibold text-white tabular-nums">
+                                    -{Number(expense.amount).toLocaleString()}
                                 </p>
                                 <button
                                     onClick={() =>
                                         handleDeleteExpense(expense.id)
                                     }
-                                    className="opacity-0 group-hover:opacity-100 p-1 text-destructive hover:bg-destructive/10 rounded-md transition-all"
+                                    className="grid h-7 w-7 place-items-center rounded-full bg-[#0e1618] opacity-0 transition-opacity neu-out-sm group-hover:opacity-100"
                                 >
-                                    <Trash2 className="w-3 h-3" />
+                                    <Trash2 className="h-3.5 w-3.5 text-white/30 hover:text-destructive" />
                                 </button>
                             </div>
-                        </div>
+                        </motion.div>
                     ))
                 )}
             </div>

@@ -3,14 +3,21 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Heart, Github, Instagram, Linkedin } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 export function Footer() {
     const t = useTranslations("Footer");
+    const pathname = usePathname();
     const currentYear = new Date().getFullYear();
+    const isImmersiveHome = /^\/(uz|ru|en)$/.test(pathname ?? "");
 
     return (
-        <footer className="mt-auto py-8 border-t border-border/40">
+        <footer
+            className={`mt-auto py-8 border-t border-border/40 ${
+                isImmersiveHome ? "hidden" : ""
+            }`}
+        >
             <div className="flex px-4 md:px-35 flex-col md:flex-row items-center justify-between gap-4 opacity-60 hover:opacity-100 transition-opacity duration-500 max-w-7xl mx-auto">
                 <div className="flex items-center gap-2">
                     <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20">

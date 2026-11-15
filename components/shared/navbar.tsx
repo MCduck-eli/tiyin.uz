@@ -3,15 +3,13 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Moon, Sun, Languages, Check } from "lucide-react";
-import { useTheme } from "next-themes";
+import { Languages, Check } from "lucide-react";
 import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import AuthModal from "../auth-modal";
 import { supabase } from "@/lib/supabase";
 import { UserNav } from "../user-nav";
 import { usePathname, useRouter } from "next/navigation";
@@ -24,8 +22,6 @@ const languages = [
 ];
 
 export default function Navbar() {
-    const { setTheme, theme } = useTheme();
-    const [authType, setAuthType] = useState<"login" | "register" | null>(null);
     const [user, setUser] = useState<any>(null);
 
     const router = useRouter();
@@ -53,10 +49,22 @@ export default function Navbar() {
         return () => authListener.subscription.unsubscribe();
     }, [router]);
 
+    const isImmersiveHome = /^\/(uz|ru|en)$/.test(pathname ?? "");
+
     return (
         <>
-            <nav className="fixed top-2 sm:top-4 inset-x-0 z-50 flex justify-center px-4 sm:px-6">
-                <div className="flex items-center justify-between w-full max-w-7xl h-14 px-4 sm:px-6 bg-background/70 backdrop-blur-xl border border-border/50 rounded-full shadow-lg transition-all duration-300">
+            <nav
+                className={`fixed top-2 sm:top-4 inset-x-0 z-50 flex justify-center px-4 sm:px-6 ${
+                    isImmersiveHome ? "dark" : ""
+                }`}
+            >
+                <div
+                    className={`flex items-center justify-between w-full max-w-7xl h-14 px-4 sm:px-6 rounded-full transition-all duration-300 ${
+                        isImmersiveHome
+                            ? "border border-white/15 bg-white/[0.07] text-white shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur-2xl backdrop-saturate-150"
+                            : "bg-background/70 backdrop-blur-xl border border-border/50 shadow-lg"
+                    }`}
+                >
                     <Link
                         href={`/${currentLocale}`}
                         className="flex items-center gap-2 group shrink-0"
@@ -104,17 +112,6 @@ export default function Navbar() {
                                 ))}
                             </DropdownMenuContent>
                         </DropdownMenu>
-                        <Button
-                            variant="ghost"
-                            size="icon"
-                            className="rounded-full"
-                            onClick={() =>
-                                setTheme(theme === "dark" ? "light" : "dark")
-                            }
-                        >
-                            <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-                            <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-                        </Button>
 
                         <div className="h-4 w-px bg-border/60 mx-1 hidden xs:block" />
 
@@ -123,34 +120,32 @@ export default function Navbar() {
                         ) : (
                             <div className="flex items-center gap-1 sm:gap-3">
                                 <Button
+                                    asChild
                                     variant="ghost"
                                     className="rounded-full px-4 text-sm font-bold h-9"
-                                    onClick={() => setAuthType("login")}
                                 >
-                                    {t("login")}
+                                    <Link href={`/${currentLocale}/login`}>
+                                        {t("login")}
+                                    </Link>
                                 </Button>
                                 <Button
+                                    asChild
                                     className="rounded-full px-5 bg-primary text-primary-foreground hover:opacity-90 shadow-lg shadow-primary/20 transition-all active:scale-95 text-sm font-black h-9"
-                                    onClick={() => setAuthType("register")}
                                 >
-                                    <span className="hidden sm:inline">
-                                        {t("getStarted")}
-                                    </span>
-                                    <span className="sm:hidden">
-                                        {t("register")}
-                                    </span>
+                                    <Link href={`/${currentLocale}/register`}>
+                                        <span className="hidden sm:inline">
+                                            {t("getStarted")}
+                                        </span>
+                                        <span className="sm:hidden">
+                                            {t("register")}
+                                        </span>
+                                    </Link>
                                 </Button>
                             </div>
                         )}
                     </div>
                 </div>
             </nav>
-
-            <AuthModal
-                isOpen={authType !== null}
-                onClose={() => setAuthType(null)}
-                type={authType || "login"}
-            />
         </>
     );
 }
